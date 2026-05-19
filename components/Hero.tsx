@@ -4,7 +4,7 @@
 export default function Hero() {
   return (
     <section className="relative min-h-screen w-full overflow-hidden bg-black text-white selection:bg-orange-500/30">
-      {/* ----- Cosmic Atmosphere (background only) ----- */}
+      {/* ----- Cosmic Atmosphere (background only - KEPT EXACTLY AS ORIGINAL) ----- */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#020617] via-black to-black" />
 
       {/* Star particle fields */}
@@ -32,68 +32,71 @@ export default function Hero() {
       <div className="absolute -top-32 right-0 h-[400px] w-[400px] rounded-full bg-orange-600/10 blur-[150px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 h-[400px] w-[400px] rounded-full bg-orange-500/10 blur-[150px] pointer-events-none" />
 
-      {/* ----- Main Content (no overlap) ----- */}
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col items-center justify-center px-6 py-24 text-center">
+      {/* ----- Main Content ----- */}
+      <div className="relative z-10 mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center px-6 py-24">
         
-        {/* Pre-heading tagline */}
-        <div className="mb-6 rounded-full border border-orange-500/20 bg-orange-950/30 px-6 py-2 backdrop-blur-md">
-          <span className="text-sm font-semibold uppercase tracking-[0.3em] text-orange-400">
-            ENTERPRISE ORBITAL INTELLIGENCE
-          </span>
+        {/* Header Section (Centered) */}
+        <div className="flex flex-col items-center text-center mb-16">
+          {/* Amazon-style Smile Arc */}
+          <svg className="h-4 w-auto text-orange-500 mb-1 drop-shadow-[0_0_8px_rgba(249,115,22,0.5)]" viewBox="0 0 100 20" fill="currentColor">
+            <path d="M0,10 Q50,25 100,10 Q50,20 0,10 Z" />
+          </svg>
+          <h1 className="text-5xl font-black uppercase tracking-tight text-white md:text-6xl mb-6">
+            AURIXx
+          </h1>
+          <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-neutral-400">
+            Intelligent Command Center
+          </h2>
+          {/* Subtle gradient divider */}
+          <div className="mt-6 h-px w-64 bg-gradient-to-r from-transparent via-neutral-600 to-transparent opacity-50" />
         </div>
 
-        {/* Main headline */}
-        <h1 className="max-w-5xl bg-gradient-to-b from-white via-orange-100 to-orange-500 bg-clip-text text-6xl font-black uppercase tracking-tighter text-transparent md:text-8xl lg:text-9xl">
-          Amazon AURIXx
-        </h1>
-
-        {/* Central Logo Focal Point - no overlap with text */}
-        <div className="relative my-12 flex h-56 w-56 items-center justify-center rounded-full shadow-[0_0_50px_rgba(234,88,12,0.15)]">
-          {/* Orbital rings */}
-          <div className="absolute inset-0 rounded-full border border-orange-500/20 bg-gradient-to-br from-orange-500/5 to-transparent" />
-          <div className="absolute inset-4 rounded-full border border-orange-500/10" />
-          <div className="absolute inset-8 rounded-full border border-orange-400/5" />
-          {/* Core gradient sun */}
-          <div className="relative z-10 h-24 w-24 rounded-full bg-gradient-to-tr from-orange-600 via-orange-500 to-amber-300 shadow-[0_0_80px_rgba(249,115,22,0.6)]" />
-          {/* Badge */}
-          <div className="absolute -top-2 -right-2 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-lg">
-            CRITICAL
+        {/* Content Section (Left Aligned) */}
+        <div className="w-full flex flex-col items-start text-left">
+          
+          {/* Highlighted Paragraph */}
+          <div className="relative pl-5 border-l-4 border-orange-500 mb-12">
+            <p className="text-base md:text-lg text-neutral-300 leading-relaxed max-w-3xl">
+              <strong className="italic text-white font-bold">AURIXx is the ultimate game-changer for asset monetization. </strong> 
+              List your physical-world business activities to sync with our high-stakes, gamified orbital ecosystem. Once live, your assets achieve booking velocity, converting real-world performance into scalable, recurring revenue streams.
+            </p>
           </div>
+
+          {/* Numbered List */}
+          <div className="flex flex-col gap-5 w-full mb-14">
+            {[
+              "Aggregate asset streams & establish baseline.",
+              "Activate booking velocity in the AURIXx cosmos.",
+              "Automate performance into recurring return streams.",
+              "Ascend global tiers via predictive optimization."
+            ].map((text, i) => (
+              <div key={i} className="flex items-center gap-4">
+                <span className="text-orange-500 font-bold uppercase text-sm md:text-base">0{i + 1}.</span>
+                <span className="text-neutral-400 uppercase text-xs md:text-sm tracking-wide font-medium">{text}</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 w-full justify-start">
+            {/* Secondary Button */}
+            <button className="flex items-center justify-center gap-2 rounded-xl border border-neutral-700 bg-neutral-900/60 px-6 py-4 text-xs font-bold uppercase tracking-wider text-white backdrop-blur-md transition-all hover:bg-neutral-800 hover:border-neutral-500 w-full sm:w-auto">
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+              </svg>
+              System Register / Secure Log-in
+            </button>
+            
+            {/* Primary Button */}
+            <button className="flex items-center justify-center gap-2 rounded-xl bg-[#F97316] px-6 py-4 text-xs font-bold uppercase tracking-wider text-black shadow-[0_0_20px_rgba(249,115,22,0.3)] transition-all hover:bg-[#ea580c] hover:shadow-[0_0_30px_rgba(249,115,22,0.5)] w-full sm:w-auto">
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Activate Business Connectivity
+            </button>
+          </div>
+          
         </div>
-
-        {/* Tagline / subheading */}
-        <h2 className="mt-4 text-2xl font-bold tracking-tight text-white md:text-4xl">
-          Orchestrate Your Position in the Enterprise Cosmos.
-        </h2>
-
-        {/* Description text */}
-        <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-400 md:text-xl">
-          Amazon AURIXx is not a dashboard. It is an orbital ecosystem for physical and
-          mental experience vendors. From local yoga sanctuaries to high-adrenaline dive
-          vectors, your customer experience dictates your planetary coordinate.{" "}
-          <strong className="font-semibold text-orange-300">
-            Ascend to outer glory, or face the solar burn.
-          </strong>
-        </p>
-
-        {/* Call to Action - input + button */}
-        <div className="mt-10 flex w-full max-w-xl flex-col items-center gap-4 sm:flex-row">
-          <input
-            type="email"
-            placeholder="Enter enterprise identifier..."
-            className="h-14 w-full flex-1 rounded-xl border border-orange-500/30 bg-neutral-900/50 px-5 text-white placeholder-neutral-500 outline-none backdrop-blur-md transition-all focus:border-orange-500 focus:bg-neutral-900"
-          />
-          <button className="h-14 w-full rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 px-6 py-3 font-medium text-white shadow-[0_0_25px_rgba(234,88,12,0.4)] transition-all hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(234,88,12,0.6)] sm:w-auto">
-            Initialize Your Orbit
-          </button>
-        </div>
-      </div>
-
-      {/* Bottom fixed warning strip (does not interfere) */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-red-500/40 bg-red-950/40 px-5 py-1.5 backdrop-blur-md">
-        <p className="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-red-400">
-          ⚠️ SOLAR BURN WARNING: ORBIT DECAY IMMINENT FOR UNVERIFIED VECTORS ⚠️
-        </p>
       </div>
     </section>
   );
